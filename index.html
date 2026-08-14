@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños</title>
+    
+    <!-- Importar tipografía elegante desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================
+           ESTILOS GENERALES
+           ============================ */
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #fcf4f6; 
+            color: #333; 
+            overflow: hidden; /* Evita que la página haga scroll extra */
+        }
+        
+        /* Contenedor de las secciones */
+        .seccion { 
+            display: none; 
+            height: calc(100vh - 60px); /* Deja espacio para la barra inferior */
+            width: 100%;
+            box-sizing: border-box; 
+            position: relative;
+        }
+        /* Solo la sección activa se muestra */
+        .activa { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+        }
+
+        /* ============================
+           SECCIÓN 1: INICIO (FUEGOS)
+           ============================ */
+        #inicio {
+            background-color: #e6d7f5; /* Morado pastel */
+            justify-content: flex-start; /* Alinea el contenido arriba */
+        }
+
+        #fuegosArtificiales {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1; 
+        }
+
+        .mensaje-contenedor {
+            position: relative;
+            z-index: 2; /* Por encima de los fuegos */
+            text-align: center;
+            padding-top: 12vh; /* Ajustado para que quepa todo el texto */
+        }
+
+        .titulo-cumple {
+            color: #5a3d75; 
+            font-size: 3rem; /* Tamaño ajustado para el texto nuevo */
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.7);
+            line-height: 1.1;
+        }
+
+        .corazon { 
+            margin: 10px 0;
+            animation: latido 1.5s infinite ease-in-out; 
+            display: inline-block;
+        }
+        
+        @keyframes latido { 
+            0% { transform: scale(1); } 
+            15% { transform: scale(1.15); } 
+            30% { transform: scale(1); } 
+            45% { transform: scale(1.15); } 
+            100% { transform: scale(1); } 
+        }
+
+        /* Estilo para el nuevo mensaje elegante */
+        .mensaje-elegante {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #c1121f; /* Rojo oscuro elegante */
+            margin: 10px 0 0 0;
+            text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.9);
+        }
+
+        /* ============================
+           SECCIÓN 2: CARTA
+           ============================ */
+        #carta {
+            justify-content: center;
+            background-color: #fdfbfb;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ============================
+           SECCIÓN 3: FLORES (TULIPANES)
+           ============================ */
+        #flores {
+            justify-content: flex-start;
+            background-color: #fdfbfb;
+            padding-top: 2vh;
+            overflow-y: auto; /* Permite scroll si la pantalla es muy pequeña */
+        }
+
+        #flores h2 { margin: 10px 0; color: #d63384; }
+
+        .svg-ramo { 
+            width: 100%; 
+            max-width: 450px; 
+            height: auto; 
+            margin-top: 10px;
+        }
+
+        /* Configuración base de la línea que se dibuja */
+        .trazo {
+            fill: transparent;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 3000;
+            stroke-dashoffset: 3000;
+        }
+
+        /* Colores de los contornos */
+        .tallo { stroke: #6ab04c; stroke-width: 3; }
+        .tallo-nube { stroke: #badc58; stroke-width: 1.5; }
+        .petalo { stroke: #f78fb3; } /* Contorno del tulipán */
+        .nube { stroke: #d1d8e0; }
+        .envoltura { stroke: #f8a5c2; stroke-width: 3; }
+        .liston { stroke: #ff7979; stroke-width: 4; }
+
+        /* Animaciones */
+        .dibujar .trazo { animation: dibujarLinea 5s ease-in-out forwards; }
+        .dibujar .tallo, .dibujar .tallo-nube { animation: dibujarLinea 5s forwards; } 
+        .dibujar .petalo { animation: dibujarLinea 5s forwards, pintarTulipan 2s 5s forwards; }
+        .dibujar .nube { animation: dibujarLinea 5s forwards, pintarNube 2s 5s forwards; }
+        .dibujar .envoltura { animation: dibujarLinea 5s forwards, pintarEnvoltura 2s 5s forwards; }
+        .dibujar .liston { animation: dibujarLinea 5s forwards, pintarListon 2s 5s forwards; }
+
+        @keyframes dibujarLinea { 100% { stroke-dashoffset: 0; } }
+        @keyframes pintarTulipan { 100% { fill: #f8a5c2; } } /* Rosa pastel */
+        @keyframes pintarNube { 100% { fill: #ffffff; stroke: #ececec;} } /* Nube blanca */
+        @keyframes pintarEnvoltura { 100% { fill: rgba(253, 228, 236, 0.65); } } /* Papel rosa translúcido */
+        @keyframes pintarListon { 100% { fill: #ff9fb3; } }
+
+        /* ============================
+           BARRA DE NAVEGACIÓN
+           ============================ */
+        .navbar { 
+            position: fixed; 
+            bottom: 0; 
+            left: 0;
+            width: 100%; 
+            background-color: #fff; 
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1); 
+            display: flex; 
+            justify-content: space-around; 
+            padding: 15px 0; 
+            z-index: 10; 
+        }
+        .navbar button { 
+            background: none; 
+            border: none; 
+            font-size: 1rem; 
+            color: #666; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: color 0.3s, transform 0.2s; 
+        }
+        .navbar button:hover { 
+            color: #d63384; 
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECCIÓN 1: INICIO -->
+    <div id="inicio" class="seccion activa">
+        <canvas id="fuegosArtificiales"></canvas>
+        <div class="mensaje-contenedor">
+            <h1 class="titulo-cumple">Feliz cumpleaños,<br>corazón de melón</h1>
+            
+            <!-- Corazón estilo pincel/acuarela creado con SVG -->
+            <div class="corazon">
+                <svg width="120" height="120" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <g transform="translate(0, 5)">
+                        <!-- Capa base -->
+                        <path d="M50,85 C20,55 10,35 15,20 C20,5 40,5 50,20 C60,5 80,5 85,20 C90,35 80,55 50,85 Z" fill="#d90429" opacity="0.8"/>
+                        <!-- Textura pincel 1 -->
+                        <path d="M48,82 C18,52 12,35 17,22 C21,8 38,7 48,22 C58,7 75,8 79,22 C84,35 78,52 48,82 Z" fill="#ef233c" opacity="0.9"/>
+                        <!-- Textura pincel 2 (bordes irregulares simulados) -->
+                        <path d="M52,88 C22,60 8,35 13,18 C18,2 42,4 52,18 C62,4 86,2 91,18 C96,35 82,60 52,88 Z" fill="#ba1826" opacity="0.5"/>
+                        <!-- Trazo de brillo estilo acuarela -->
+                        <path d="M25,25 Q15,40 30,60" stroke="#ffb3c1" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Nuevo mensaje con tipografía elegante -->
+            <p class="mensaje-elegante">Hoy es un día especial</p>
+        </div>
+    </div>
+
+<style>
+    .contenedor-carta {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      white-space: pre-wrap; /* Mantiene los saltos de línea */
+      padding: 20px;
+      color: #333;
+    }
+
+    .cursor {
+      display: inline-block;
+      font-weight: bold;
+      animation: parpadeo 0.8s infinite;
+    }
+
+    @keyframes parpadeo {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor-carta">
+    <span id="texto-maquina"></span><span class="cursor">|</span>
+  </div>
+
+  <script>
+    // ==========================================================
+    // ESCRIBE AQUÍ TUS FELICITACIONES PARA MARI
+    // Usa \n para los saltos de línea donde quieras separar párrafos
+    // ==========================================================
+    const mensaje = "¡Muchas felicidades, preciosa!\n\n" +
+                    "Hoy es un día muy especial y quería hacer algo diferente para ti, quiero que sepas que te deseo lo mejor y todo lo más bonito, porque te lo mereces.\n" +
+                    "Nunca olvides que eres una persona fantastica que puede hacer todo lo que se proponga, ten fé en ti y lograrás cosas impresionantes, te lo aseguro.\n" +
+                    "Echale muchas ganas a todo lo que hagas, te espera mucha felicidad en tu vida y espero poder poner mi granito de arena para eso, estoy muy orgulloso de ti<3\n" +
+                    "Gracias por ser quien eres, disfruta mucho tu día.\n" +
+                    "Te amo con todo mi corazón y mi alma";
+    // ==========================================================
+
+    const velocidad = 60; // Velocidad en ms (menor = más rápido)
+    let indice = 0;
+
+    function maquinaDeEscribir() {
+      if (indice < mensaje.length) {
+        document.getElementById("texto-maquina").textContent += mensaje.charAt(indice);
+        indice++;
+        setTimeout(maquinaDeEscribir, velocidad);
+      } else {
+        // Oculta el cursor cuando termina de escribir
+        document.querySelector(".cursor").style.display = "none";
+      }
+    }
+
+    // Inicia el efecto automáticamente
+    maquinaDeEscribir();
+  </script>
+
+    <!-- SECCIÓN 3: FLORES -->
+    <div id="flores" class="seccion">
+        <h2>te adoro 🌷</h2>
+        
+        <svg class="svg-ramo" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- ENVOLTURA TRASERA -->
+            <path class="trazo envoltura" d="M 40,90 L 10,300 L 160,460 L 240,460 L 390,300 L 360,90 Z" />
+
+            <!-- TALLOS VERDES DE LOS TULIPANES -->
+            <path class="trazo tallo" d="M140,110 Q170,250 200,380" />
+            <path class="trazo tallo" d="M200,95 Q200,250 200,380" />
+            <path class="trazo tallo" d="M260,110 Q230,250 200,380" />
+            <path class="trazo tallo" d="M90,150 Q140,260 200,380" />
+            <path class="trazo tallo" d="M150,140 Q180,260 200,380" />
+            <path class="trazo tallo" d="M240,135 Q210,260 200,380" />
+            <path class="trazo tallo" d="M300,150 Q260,260 200,380" />
+            <path class="trazo tallo" d="M110,200 Q160,280 200,380" />
+            <path class="trazo tallo" d="M190,190 Q195,280 200,380" />
+            <path class="trazo tallo" d="M260,195 Q230,280 200,380" />
+            <path class="trazo tallo" d="M150,240 Q180,300 200,380" />
+            <path class="trazo tallo" d="M240,235 Q220,300 200,380" />
+
+            <!-- FLOR DE NUBE -->
+            <g>
+                <path class="trazo tallo-nube" d="M170,80 Q160,65 150,60 M170,80 Q180,65 190,60 M170,80 Q170,62 170,55" />
+                <circle class="trazo nube" cx="150" cy="60" r="3.5" /><circle class="trazo nube" cx="190" cy="60" r="3.5" /><circle class="trazo nube" cx="170" cy="55" r="4" />
+                <path class="trazo tallo-nube" d="M230,80 Q220,65 210,60 M230,80 Q240,65 250,60 M230,80 Q230,62 230,55" />
+                <circle class="trazo nube" cx="210" cy="60" r="3.5" /><circle class="trazo nube" cx="250" cy="60" r="3.5" /><circle class="trazo nube" cx="230" cy="55" r="4" />
+                <path class="trazo tallo-nube" d="M100,110 Q85,100 75,95 M100,110 Q90,90 85,80 M100,110 Q105,95 110,85" />
+                <circle class="trazo nube" cx="75" cy="95" r="3.5" /><circle class="trazo nube" cx="85" cy="80" r="4" /><circle class="trazo nube" cx="110" cy="85" r="3" />
+                <path class="trazo tallo-nube" d="M70,160 Q55,150 45,145 M70,160 Q60,140 55,130" />
+                <circle class="trazo nube" cx="45" cy="145" r="3.5" /><circle class="trazo nube" cx="55" cy="130" r="4" />
+                <path class="trazo tallo-nube" d="M290,110 Q305,100 315,95 M290,110 Q300,90 305,80 M290,110 Q285,95 280,85" />
+                <circle class="trazo nube" cx="315" cy="95" r="3.5" /><circle class="trazo nube" cx="305" cy="80" r="4" /><circle class="trazo nube" cx="280" cy="85" r="3" />
+                <path class="trazo tallo-nube" d="M320,160 Q335,150 345,145 M320,160 Q330,140 335,130" />
+                <circle class="trazo nube" cx="345" cy="145" r="3.5" /><circle class="trazo nube" cx="335" cy="130" r="4" />
+                <path class="trazo tallo-nube" d="M195,150 Q185,135 180,125 M195,150 Q205,135 210,125 M195,150 Q195,130 195,120" />
+                <circle class="trazo nube" cx="180" cy="125" r="3.5" /><circle class="trazo nube" cx="210" cy="125" r="3.5" /><circle class="trazo nube" cx="195" cy="120" r="4" />
+                <path class="trazo tallo-nube" d="M140,180 Q130,165 125,155 M140,180 Q150,165 155,155" />
+                <circle class="trazo nube" cx="125" cy="155" r="3.5" /><circle class="trazo nube" cx="155" cy="155" r="3.5" />
+                <path class="trazo tallo-nube" d="M250,180 Q240,165 235,155 M250,180 Q260,165 265,155" />
+                <circle class="trazo nube" cx="235" cy="155" r="3.5" /><circle class="trazo nube" cx="265" cy="155" r="3.5" />
+                <path class="trazo tallo-nube" d="M195,220 Q185,205 175,195 M195,220 Q205,205 215,195" />
+                <circle class="trazo nube" cx="175" cy="195" r="3.5" /><circle class="trazo nube" cx="215" cy="195" r="3.5" />
+            </g>
+
+            <!-- CABEZAS DE LOS 12 TULIPANES -->
+            <path class="trazo petalo" d="M140,80 C120,70 110,35 125,20 C132,35 140,45 140,80 C160,70 170,35 155,20 C148,35 140,45 140,80 Z" />
+            <path class="trazo petalo" d="M200,65 C180,55 170,20 185,5 C192,20 200,30 200,65 C220,55 230,20 215,5 C208,20 200,30 200,65 Z" />
+            <path class="trazo petalo" d="M260,80 C240,70 230,35 245,20 C252,35 260,45 260,80 C280,70 290,35 275,20 C268,35 260,45 260,80 Z" />
+            <path class="trazo petalo" d="M90,125 C70,115 60,80 75,65 C82,80 90,90 90,125 C110,115 120,80 105,65 C98,80 90,90 90,125 Z" />
+            <path class="trazo petalo" d="M150,115 C130,105 120,70 135,55 C142,70 150,80 150,115 C170,105 180,70 165,55 C158,70 150,80 150,115 Z" />
+            <path class="trazo petalo" d="M240,110 C220,100 210,65 225,50 C232,65 240,75 240,110 C260,100 270,65 255,50 C248,65 240,75 240,110 Z" />
+            <path class="trazo petalo" d="M300,125 C280,115 270,80 285,65 C292,80 300,90 300,125 C320,115 330,80 315,65 C308,80 300,90 300,125 Z" />
+            <path class="trazo petalo" d="M110,175 C90,165 80,130 95,115 C102,130 110,140 110,175 C130,165 140,130 125,115 C118,130 110,140 110,175 Z" />
+            <path class="trazo petalo" d="M190,165 C170,155 160,120 175,105 C182,120 190,130 190,165 C210,155 220,120 205,105 C198,120 190,130 190,165 Z" />
+            <path class="trazo petalo" d="M260,170 C240,160 230,125 245,110 C252,125 260,135 260,170 C280,160 290,125 275,110 C268,125 260,135 260,170 Z" />
+            <path class="trazo petalo" d="M150,215 C130,205 120,170 135,155 C142,170 150,180 150,215 C170,205 180,170 165,155 C158,170 150,180 150,215 Z" />
+            <path class="trazo petalo" d="M240,210 C220,200 210,165 225,150 C232,165 240,175 240,210 C260,200 270,165 255,150 C248,165 240,175 240,210 Z" />
+
+            <!-- ENVOLTURA DELANTERA -->
+            <path class="trazo envoltura" d="M 10,230 Q 100,300 180,380 L 220,380 Q 300,300 390,230 Q 200,360 10,230 Z" />
+            <path class="trazo envoltura" d="M 180,380 L 150,480 L 250,480 L 220,380 Z" />
+
+            <!-- LISTÓN -->
+            <path class="trazo liston" d="M 170,380 C 180,395 220,395 230,380 C 220,365 180,365 170,380 Z" />
+            <path class="trazo liston" d="M 190,385 L 160,460 L 180,465 L 200,385 Z" />
+            <path class="trazo liston" d="M 210,385 L 240,460 L 220,465 L 200,385 Z" />
+        </svg>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <div class="navbar">
+        <button onclick="cambiarSeccion('inicio')">Feliz Cumpleaños</button>
+        <button onclick="cambiarSeccion('carta')">Felicitaciones</button>
+        <button onclick="cambiarSeccion('flores')">Flores</button>
+    </div>
+
+    <script>
+        /* ============================
+           SISTEMA DE PESTAÑAS
+           ============================ */
+        function cambiarSeccion(id) {
+            document.querySelectorAll('.seccion').forEach(sec => {
+                sec.classList.remove('activa');
+                if(sec.id === 'flores') sec.classList.remove('dibujar');
+            });
+            
+            const seccionActiva = document.getElementById(id);
+            seccionActiva.classList.add('activa');
+
+            if(id === 'flores') {
+                setTimeout(() => seccionActiva.classList.add('dibujar'), 50);
+            }
+        }
+
+        /* ============================
+           FUEGOS ARTIFICIALES (CANVAS)
+           ============================ */
+        const canvas = document.getElementById("fuegosArtificiales");
+        const ctx = canvas.getContext("2d");
+
+        function redimensionarCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", redimensionarCanvas);
+        redimensionarCanvas();
+
+        class Particula {
+            constructor(x, y, color, velocidadX, velocidadY) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocidadX = velocidadX;
+                this.velocidadY = velocidadY;
+                this.alpha = 1; 
+            }
+
+            dibujar() {
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            actualizar() {
+                this.x += this.velocidadX;
+                this.y += this.velocidadY;
+                this.velocidadY += 0.05; 
+                this.alpha -= 0.015; 
+            }
+        }
+
+        let particulas = [];
+
+        function crearExplosion(x, y) {
+            const colores = ['#ff0040', '#ffeb3b', '#00e5ff', '#b000ff', '#ffffff'];
+            for (let i = 0; i < 60; i++) {
+                const angulo = Math.random() * Math.PI * 2;
+                const velocidad = Math.random() * 5 + 1;
+                const velocidadX = Math.cos(angulo) * velocidad;
+                const velocidadY = Math.sin(angulo) * velocidad;
+                const color = colores[Math.floor(Math.random() * colores.length)];
+                particulas.push(new Particula(x, y, color, velocidadX, velocidadY));
+            }
+        }
+
+        function animar() {
+            requestAnimationFrame(animar);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = "rgba(230, 215, 245, 0.25)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particulas.forEach((particula, indice) => {
+                if (particula.alpha <= 0) {
+                    particulas.splice(indice, 1);
+                } else {
+                    particula.actualizar();
+                    particula.dibujar();
+                }
+            });
+        }
+
+        animar();
+
+        setInterval(() => {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height / 2); 
+            crearExplosion(x, y);
+        }, 1200);
+    </script>
+</body>
+</html>
